@@ -93,6 +93,14 @@ own-asset-urls.txt
 third-party.json
 requirements/*.pptx
 
+# editor skills, prompt notes, and scratch docs — not the Next app
+.agents/
+.cursor/
+requirements/
+docs/
+NOTES.md
+rule.md
+
 # chat scratch; skills and rules under .cursor stay
 .cursor/session/*
 !.cursor/session/.gitkeep
