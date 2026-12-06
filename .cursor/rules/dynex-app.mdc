@@ -1,0 +1,9 @@
+---
+description: dynex-app locked context
+globs: **/*
+alwaysApply: false
+---
+
+# dynex-app
+
+Đọc `CONTEXT.md` và `.cursor/skills/dynex-app/SKILL.md` trước khi sửa repo này. Không dùng context của aldena-clone / kestrel-clone / hubs-clone (đã retire).

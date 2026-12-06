@@ -1,0 +1,15 @@
+---
+description: Mỗi web clone một context. Nạp CONTEXT.md của source đang mở, không lấy rule của clone khác.
+alwaysApply: true
+---
+
+# Clone context
+
+Workspace này có nhiều web clone. Mỗi clone một context. Không áp context của clone này sang clone khác.
+
+Bản đồ: `docs/ui-ux-skills-context.md`. Registry: `.cursor/context/sources.json`.
+
+- `/compact` — nén hội thoại và ghi phần đã chốt vào context + skill của đúng source. Hợp đồng: `.cursor/skills/session-context/SKILL.md`.
+- `/context` — xem mức dùng ngữ cảnh từng source.
+
+Khi user nêu tên một clone, hoặc file đang sửa nằm trong thư mục clone đó, đọc `CONTEXT.md` và skill của clone đó trước khi đổi UI. Bỏ qua CONTEXT của các clone còn lại.
