@@ -7,6 +7,7 @@ Source này chỉ áp cho repo `dynex-app`. Không áp rule Framer (grain, CMS, 
 - Brand: **Dynex** (www.dynex.vn). Next.js App Router. Preview: `pnpm dev` → `http://localhost:3456/`.
 - Core pages: `/`, `/about/`, `/services/`, `/contact/`, `/thank-you/` (alias `/context/`→contact, `/thankyou/`→thank-you). Bốn trang dịch vụ: `/services/sourcing-qa/`, `/services/logistics/`, `/services/product-design/`, `/services/oem-odm/`. `/partner-network/` cùng kiểu: shell Hubs + overlay màu và copy, không header home. Slug ngoài whitelist → 404.
 - Render: Hubs `site/{slug}/index.html` + overlay màu `lib/dynex-brand-colors.ts`. Không render `site/dynex/` làm page. Đổi **từng section** khi user yêu cầu.
+- Ảnh `/cdn/` mà các trang core và CSS của chúng trỏ tới được track (khoảng 271 file). Phần còn lại của `site/cdn/` chỉ nằm trên máy, không đưa vào Git. `public/cdn` vẫn là symlink.
 - Triad: Orange `#F26B1D` / Blue `#2F80C8` / Black = navy `#0E1B2C` (không `#000`). Cream `#F6F5F1` = nền header. SoT: `content/dynex.ts` `theme` + `brandTriad`.
 - **Learn more** trên 4 thẻ home trỏ đúng path dịch vụ ở trên. Shell là HTML Hubs gốc (cnc / 3d printing / sheet metal / injection molding) đặt lại tên file, giữ layout và ảnh. Chỉ overlay màu + `applyDynexCopy`. Title/description lấy `services` trong `content/dynex.ts`.
 - **Header mọi trang** `header.dynex-site`: cream, logo DYNE+X, nav About · Services · Products · How We Work · Quality · Contact, chữ navy. CTA cam + chữ navy, radius 8px. `dynex-lang` chạy trên mọi trang.

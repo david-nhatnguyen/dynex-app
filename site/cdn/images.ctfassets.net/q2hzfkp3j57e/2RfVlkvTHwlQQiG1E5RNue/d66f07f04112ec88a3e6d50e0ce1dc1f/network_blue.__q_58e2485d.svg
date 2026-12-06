@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="b" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" width="144" height="104" viewBox="0 0 144 104">
+  <defs>
+    <style>
+      .d, .e, .f, .g, .h {
+        fill: none;
+      }
+
+      .d, .f {
+        stroke: #0071e3;
+        stroke-linejoin: round;
+      }
+
+      .d, .f, .g, .h {
+        stroke-linecap: round;
+      }
+
+      .e, .i, .j, .k, .l, .m, .n, .o {
+        stroke-width: 0px;
+      }
+
+      .p {
+        stroke: #e6f1fc;
+        stroke-width: .7px;
+      }
+
+      .p, .g, .h {
+        stroke-miterlimit: 10;
+      }
+
+      .p, .i, .j, .k, .l, .m, .n {
+        fill-rule: evenodd;
+      }
+
+      .p, .k {
+        fill: #e6f1fc;
+      }
+
+      .f, .g, .h {
+        stroke-width: 2px;
+      }
+
+      .g {
+        stroke: #fff;
+      }
+
+      .h {
+        stroke: #009669;
+      }
+
+      .i {
+        fill: #132e50;
+      }
+
+      .j {
+        fill: #16417f;
+      }
+
+      .l {
+        fill: #fff;
+      }
+
+      .m {
+        fill: #9ec9f4;
+      }
+
+      .n {
+        isolation: isolate;
+        opacity: .1;
+      }
+
+      .o {
+        fill: #009669;
+      }
+    </style>
+  </defs>
+  <g id="c" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="n" d="m25.9,87l52-3.3,16.1-13.9-13.6-7.9-19.4-10.3-35.1,4.9,23.6,16.7-23.6,13.8h-.1Z"/>
+        <path class="j" d="m30.2,59.6l.9,24.4,13.6-7.9v-7.2l-14.5-9.3Z"/>
+        <path class="i" d="m31.5,40.9v21.4l13.3,7.6v-21.4l-13.3-7.6Z"/>
+        <path class="p" d="m2.3,43.3l23.6,13.3,23.6-6.7-23.6-13.9-23.6,7.3Z"/>
+        <path class="m" d="m25.9,86.9v-30.3l23.6-6.7v23.1l-4.9,2.8v-17l-12.5,7.4v16.9l-6.3,3.6h0Z"/>
+        <path class="d" d="m14.1,80v-30.2m-6,26.9v-30.1m17.7,32.4l-23.6-13.2m17.7,17.6v-30.2m-17.7,5.1l23.6,13.4m0-7.5L2.3,50.8"/>
+        <path class="j" d="m78.5,60l-.9,24.1-13.6-7.8v-7l14.5-9.3Z"/>
+        <path class="n" d="m82.9,87.4l54.8-12.7,4-9.3-22.6-13.3-13-7.8v29.6l-23.2,13.5Z"/>
+        <path class="i" d="m77.2,41.4v21.3l-13.3,7.6v-21.3l13.3-7.6Z"/>
+        <path class="k" d="m106.2,43.8l-23.5,13.3-23.5-6.6,23.5-13.9,23.5,7.2Z"/>
+        <path class="l" d="m82.7,87.2v-30.1l-23.5-6.6v23l4.9,2.8v-17l12.5,7.4v16.8l6.2,3.6Z"/>
+        <path class="m" d="m106.2,43.8v29.9l-5.9,3.3-5.9,3.3-5.9,3.3-5.9,3.3v-30.1l5.9-3.3,5.9-3.3,5.9-3.3,5.9-3.3v.2Z"/>
+        <path class="d" d="m94.5,80.5v-30m5.9,26.6v-30m-11.8,36.7v-30.1m17.6,5l-23.5,13.4m0-7.5l23.5-13.3m0,15l-23.5,13.1"/>
+        <path class="f" d="m59.2,73.4v-23l23.5-13.8,23.5,7.2-.2,30.1-23.3,13.3-23.5-13.8Z"/>
+        <path class="f" d="m2.3,73.3v-30l23.6-7.3,23.6,13.9v23.3l-23.6,13.7-23.6-13.6Z"/>
+        <path class="o" d="m33.7,32.6c4.4,0,8-3.6,8-8s-3.6-8-8-8-8,3.6-8,8,3.6,8,8,8Z"/>
+        <path class="h" d="m33.7,35.9v9"/>
+        <path class="g" d="m30.6,25l2.2,2,4.3-4.7"/>
+      </g>
+      <rect class="e" width="144" height="104"/>
+    </g>
+  </g>
+</svg>

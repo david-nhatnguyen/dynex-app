@@ -80,6 +80,7 @@ tmp/
 not_commit/
 
 # mirror download and unused HTML. Files stay on disk.
+# Core-page photos under site/cdn/ are force-added; the rest of the mirror stays ignored.
 site/cdn/
 site/dynex/
 
