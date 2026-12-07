@@ -133,6 +133,106 @@ function fillServiceCard(chunk: string, card: (typeof SERVICE_CARDS)[number]) {
   return `${withTitle.slice(0, textAt)}<div class="text">${inner}</div>${withTitle.slice(textEnd)}`;
 }
 
+const PROCESS_STEPS = [
+  {
+    n: "01",
+    title: "Idea / Drawing",
+    titleVi: "Ý tưởng / Bản vẽ",
+    body: "You share the product, spec or sample.",
+    bodyVi: "Bạn gửi sản phẩm, thông số hoặc mẫu.",
+  },
+  {
+    n: "02",
+    title: "Design & Improve",
+    titleVi: "Thiết kế & Cải tiến",
+    body: "Drawings, prototypes and cost optimization.",
+    bodyVi: "Bản vẽ, mẫu thử và tối ưu chi phí.",
+  },
+  {
+    n: "03",
+    title: "Factory Sourcing",
+    titleVi: "Tìm nhà máy",
+    body: "Audit, quotation and supplier selection.",
+    bodyVi: "Đánh giá, báo giá và chọn nhà cung cấp.",
+  },
+  {
+    n: "04",
+    title: "Production",
+    titleVi: "Sản xuất",
+    body: "OEM/ODM production with order follow-up.",
+    bodyVi: "Sản xuất OEM/ODM, theo dõi đơn hàng.",
+  },
+  {
+    n: "05",
+    title: "Quality Control",
+    titleVi: "Kiểm soát chất lượng",
+    body: "In-production and pre-shipment inspection.",
+    bodyVi: "Kiểm tra trong sản xuất và trước khi xuất hàng.",
+  },
+  {
+    n: "06",
+    title: "Logistics",
+    titleVi: "Logistics",
+    body: "Consolidation, export and delivery to your door.",
+    bodyVi: "Gom hàng, xuất khẩu và giao đến tận nơi.",
+  },
+] as const;
+
+/** Six steps using the same card as the service row: number, title, one sentence. */
+export function customerProcessHtml() {
+  const items = PROCESS_STEPS.map(
+    (step) =>
+      `<div class="card"><div class="text"><p class="dynex-cap__num">${step.n}</p><div class="title"${viAttr(step.titleVi)}>${encodeText(step.title)}</div><p class="subtitle"${viAttr(step.bodyVi)}>${encodeText(step.body)}</p></div></div>`,
+  ).join("");
+  return `<section id="process" class="dynex-steps">
+  <div class="dynex-steps__wrap">
+    <p class="dynex-eyebrow"${viAttr("Cách chúng tôi làm việc")}>How we work</p>
+    <h2${viAttr("Từ ý tưởng đến kho hàng của bạn trong sáu bước")}>From idea to your warehouse in six steps</h2>
+    <div class="content-cards content-cards--capabilities">${items}</div>
+  </div>
+</section>`;
+}
+
+/** Drop a Hubs homepage block by section id. */
+export function stripHomeSection(body: string, marker: string) {
+  const idAt = body.indexOf(marker);
+  if (idAt < 0) return body;
+  const start = body.lastIndexOf('<div class="section--background-light">', idAt);
+  if (start < 0) return body;
+  const end = findMatchingDivEnd(body, start);
+  if (end < 0) return body;
+  return `${body.slice(0, start)}${body.slice(end)}`;
+}
+
+/** Drop the old Hubs “US warehouse in six steps” block. Replaced by `#process`. */
+export function stripOrderingProcess(body: string) {
+  return stripHomeSection(body, 'id="our-ordering-process"');
+}
+
+/** Drop the Hubs part gallery (“See exactly what you get before it ships”). */
+export function stripPartGallery(body: string) {
+  return stripHomeSection(body, 'id="part-gallery-homepage"');
+}
+
+/** Place the step row immediately after the four service cards. */
+export function applyCustomerProcess(body: string) {
+  const cleared = stripHomeSection(
+    stripHomeSection(stripPartGallery(stripOrderingProcess(body)), 'id="need-parts-even-faster"'),
+    'id="case-studies-gallery"',
+  );
+  if (cleared.includes('id="process"')) return cleared;
+  const marker = 'id="manufacturing-capabilities"';
+  const idAt = cleared.indexOf(marker);
+  if (idAt < 0) return cleared;
+  const start = cleared.lastIndexOf('<div class="section--background-light">', idAt);
+  if (start < 0) return cleared;
+  const end = findMatchingDivEnd(cleared, start);
+  if (end < 0) return cleared;
+  return `${cleared.slice(0, end)}${customerProcessHtml()}${cleared.slice(end)}`;
+}
+
+const SERVICES_EYEBROW = `<p class="dynex-eyebrow"${viAttr("Chúng tôi làm gì")}>What we do</p>`;
+
 export function applyCustomerServices(body: string) {
   const marker = 'id="manufacturing-capabilities"';
   const idAt = body.indexOf(marker);
@@ -142,7 +242,10 @@ export function applyCustomerServices(body: string) {
   const end = findMatchingDivEnd(body, start);
   if (end < 0) return body;
 
-  const section = body.slice(start, end);
+  let section = body.slice(start, end);
+  if (!section.includes("dynex-eyebrow")) {
+    section = section.replace(/<h2\b[^>]*id="our-manufacturing-capabilities"[^>]*>/i, (tag) => `${SERVICES_EYEBROW}${tag}`);
+  }
   const chunks = section.split('<div class="card">');
   if (chunks.length < SERVICE_CARDS.length + 1) return body;
   const next = chunks.map((chunk, index) => {

@@ -191,7 +191,7 @@ export const products: Product[] = [
         { code: "LG-AXLE-14", name: "Axle bracket", use: "Cart and spreader frames" },
       ],
     },
-    vi: { name: "Làm vườn", summary: "Dụng cụ làm vườn, xe đẩy, chậu và phụ kiện tưới." },
+    vi: { name: "Sân vườn", summary: "Dụng cụ làm vườn, phụ kiện tưới, xe đẩy và chậu cây." },
   },
   {
     slug: "towing",
@@ -206,7 +206,7 @@ export const products: Product[] = [
         { code: "TW-BALL-25", name: "Ball mount", use: "2-5/16 inch ball, drop 2 inch" },
       ],
     },
-    vi: { name: "Kéo xe", summary: "Móc kéo, ball mount, chốt và đầu receiver." },
+    vi: { name: "Kéo xe (Towing)", summary: "Móc kéo, ball mount, chốt hitch và receiver." },
   },
   {
     slug: "cargo-management",
@@ -221,7 +221,7 @@ export const products: Product[] = [
         { code: "CG-NET-46", name: "Cargo net", use: "4×6 ft truck bed" },
       ],
     },
-    vi: { name: "Cố định hàng", summary: "Dây tăng đơ, lưới chằng, thanh và móc neo." },
+    vi: { name: "Chằng buộc hàng hóa", summary: "Dây ratchet, lưới chằng hàng, thanh chống và điểm neo." },
   },
   {
     slug: "plastic-injection-molding",
@@ -236,7 +236,7 @@ export const products: Product[] = [
         { code: "IM-CLIP-PP", name: "PP clip", use: "Cart and tool assembly" },
       ],
     },
-    vi: { name: "Ép nhựa", summary: "Chi tiết ép, vỏ và linh kiện kỹ thuật." },
+    vi: { name: "Ép nhựa", summary: "Chi tiết ép, vỏ và linh kiện kỹ thuật bằng nhựa." },
   },
   {
     slug: "tool-design",
@@ -251,7 +251,7 @@ export const products: Product[] = [
         { code: "TD-FIX-CHK", name: "Check fixture", use: "Incoming and final inspection" },
       ],
     },
-    vi: { name: "Thiết kế khuôn gá", summary: "Thiết kế khuôn và đồ gá để giảm giá thành." },
+    vi: { name: "Thiết kế khuôn & dụng cụ", summary: "Thiết kế khuôn và đồ gá, tối ưu để giảm chi phí." },
   },
 ];
 

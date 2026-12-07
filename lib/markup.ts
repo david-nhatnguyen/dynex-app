@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { applyCustomerFooter, applyCustomerHeader, applyCustomerHero, applyCustomerServices, applyDetailBanner } from "./apply-customer-hero";
+import { applyCustomerFooter, applyCustomerHeader, applyCustomerHero, applyCustomerProcess, applyCustomerServices, applyDetailBanner } from "./apply-customer-hero";
 import { dynexLangScript } from "./dynex-lang";
 import { services } from "@/content/dynex";
 import { applyDynexCopy, dynexText } from "./apply-dynex-copy";
@@ -8,6 +8,7 @@ import { applyDynexLogo } from "./apply-dynex-logo";
 import { customerHeroCss } from "./customer-hero-css";
 import { dynexBrandColorsCss } from "./dynex-brand-colors";
 import { applyPlantGallery } from "./apply-plant-gallery";
+import { applySpecialistCategories } from "./apply-specialist-categories";
 import { applyVietnamese } from "./apply-vietnamese";
 import { clearImageOverlayText, stripTrustpilot } from "./clear-image-overlay";
 import { hydrateLazyAssets } from "./hydrate-lazy-assets";
@@ -156,8 +157,8 @@ export function loadDocument(filePath: string): PageDocument {
   const isHome = path.resolve(filePath) === path.resolve(pageFile([]));
   const shelled = stripTrustpilot(clearImageOverlayText(applyDynexLogo(applyDynexCopy(ensureImageAlts(hydrateLazyAssets(body))))));
   const headed = applyCustomerHeader(shelled);
-  const framed = isHome ? applyCustomerServices(applyCustomerHero(headed)) : applyDetailBanner(headed);
-  const nextBody = applyVietnamese(applyCustomerFooter(applyPlantGallery(framed)));
+  const framed = isHome ? applyCustomerProcess(applyCustomerServices(applyCustomerHero(headed))) : applyDetailBanner(headed);
+  const nextBody = applyVietnamese(applyCustomerFooter(applySpecialistCategories(applyPlantGallery(framed))));
   const pageScripts = scripts.filter((script) => !script.src?.includes("hero-toggle.js"));
 
   return {

@@ -186,7 +186,48 @@ a.dynex-hero__btn.dynex-hero__btn--ghost:hover{
 }
 .dynex-hero__stats span{font-size:15px;color:${t.onDark}}
 .dynex-cap__num{margin:0 0 4px;font-family:Montserrat,Arial,sans-serif;font-size:28px;font-weight:800;line-height:1;color:${t.rust}}
+.content-cards--capabilities .card{background:#fff !important}
+.content-cards--capabilities .card:hover{background:#fff !important}
 .content-cards--capabilities .card img{object-position:center !important}
+#products .content-cards--capabilities{display:flex !important;flex-direction:row;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:1rem}
+#products .content-cards--capabilities .card{flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0;min-height:0}
+#products .content-cards--capabilities .card img{aspect-ratio:5/4 !important;width:100%;object-fit:cover !important;object-position:center !important}
+#products .content-cards--capabilities .card .text{padding:1rem 1rem 1.15rem !important}
+#products .content-cards--capabilities .card .title{font-size:15px !important;line-height:1.3 !important;margin-bottom:6px !important}
+#products .content-cards--capabilities .card .body-text,
+#products .content-cards--capabilities .card .body-text p{font-size:13px !important;line-height:1.45 !important;margin:0 !important}
+#products .content-cards--capabilities .card a.u-text-strong{font-size:13px !important;margin-top:10px}
+@media (max-width:768px){#products .content-cards--capabilities{flex-direction:column;flex-wrap:wrap}#products .content-cards--capabilities .card{flex:1 0 100% !important;max-width:25rem !important;margin:0 auto}}
+.dynex-steps{background:${t.bg2};padding:88px 0;font-family:Inter,Arial,sans-serif;color:${t.navy}}
+.dynex-steps__wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.dynex-eyebrow{margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:${t.rust} !important;text-align:left}
+#manufacturing-capabilities .section__lead{
+  margin:0 0 40px !important;
+  max-width:760px !important;
+  text-align:left !important;
+}
+#manufacturing-capabilities .section__lead .dynex-eyebrow,
+#manufacturing-capabilities .section__lead p.dynex-eyebrow{
+  margin:0 0 12px;
+  color:${t.rust} !important;
+}
+.dynex-steps h2,
+#manufacturing-capabilities .section__lead h2{
+  margin:0 0 40px !important;
+  max-width:760px;
+  font-family:Montserrat,Arial,sans-serif !important;
+  font-weight:800 !important;
+  font-size:40px !important;
+  line-height:1.15 !important;
+  color:${t.navy} !important;
+  text-align:left !important;
+}
+#manufacturing-capabilities .section__lead > p{text-align:left;max-width:760px}
+.dynex-steps .content-cards--capabilities{flex-wrap:wrap}
+.dynex-steps .content-cards--capabilities .card{min-height:0;max-width:none;flex:1 1 180px;align-items:stretch;justify-content:flex-start;background:#fff}
+.dynex-steps .content-cards--capabilities .card:hover{background:#fff}
+.dynex-steps .content-cards--capabilities .card .title{font-size:15px;line-height:1.3;margin-bottom:8px}
+.dynex-steps .content-cards--capabilities .card .subtitle{font-size:13px;line-height:1.45;margin-bottom:0}
 footer.dynex-foot{
   background:${t.navy} !important;
   color:${t.onDark} !important;
@@ -230,6 +271,9 @@ a.dynex-foot__logo span{
   .dynex-site__nav.is-open{display:flex}
   .dynex-hero__row{padding:64px 24px 56px;gap:36px}
   .dynex-hero__ph{height:280px;flex-basis:100%}
+  .dynex-steps{padding:64px 0}
+  .dynex-steps h2,
+  #manufacturing-capabilities .section__lead h2{font-size:32px !important}
 }
 </style>`;
 }
