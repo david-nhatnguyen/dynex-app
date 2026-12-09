@@ -81,16 +81,16 @@ a.h3d-button.h3d-button--primary.h3d-navbar__primary-cta{
   color:var(--dynex-triad-black) !important;
 }
 
-/* BLUE — content links only (customer a{color:var(--blue)}) — exclude navbar */
-.container > *:not(header):not(.h3d-navbar) a:not(.h3d-button):not(.button--primary):not(.button--secondary):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay),
-main a:not(.h3d-button):not(.h3d-navbar a):not(.button--primary):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay),
+/* BLUE — content links only (customer a{color:var(--blue)}) — exclude navbar + orange CTAs */
+.container > *:not(header):not(.h3d-navbar) a:not(.h3d-button):not(.button--primary):not(.button--secondary):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-quality__btn):not(.dynex-contact-cta__btn):not(.dynex-about__line-link):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay),
+main a:not(.h3d-button):not(.h3d-navbar a):not(.button--primary):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-quality__btn):not(.dynex-contact-cta__btn):not(.dynex-about__line-link):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay),
 .h3d-link:not(.h3d-navbar *),
 .u-text-blue,
 .u-text-primary:not(.h3d-navbar *){
   color:var(--dynex-triad-blue) !important;
 }
-.container > *:not(header):not(.h3d-navbar) a:not(.h3d-button):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay):hover,
-main a:not(.h3d-button):not(.h3d-navbar a):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay):hover{
+.container > *:not(header):not(.h3d-navbar) a:not(.h3d-button):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-quality__btn):not(.dynex-contact-cta__btn):not(.dynex-about__line-link):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay):hover,
+main a:not(.h3d-button):not(.h3d-navbar a):not(.dynex-hero__btn):not(.dynex-site__quote):not(.dynex-quality__btn):not(.dynex-contact-cta__btn):not(.dynex-about__line-link):not(.dynex-site__navlink):not(.dynex-site__logo):not(.dynex-foot__link):not(.dynex-foot__logo):not(.u-anchor-overlay):hover{
   color:var(--dynex-blue2) !important;
 }
 

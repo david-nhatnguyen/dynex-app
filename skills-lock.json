@@ -1,0 +1,173 @@
+{
+  "skills": {
+    "context-decay": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "7b299a9a700fb85f677fe10e551cd445bce845f879f6b06515379ce5ca1b04ad",
+      "skillPath": "skills/context-decay/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "context-surfing": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "a4a1e3752de2bdb32202500b66c93424d27f2adb61ca7f144ff74d2b3cd26172",
+      "skillPath": "skills/context-surfing/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "control-session-orchestrator": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "a5350cdb31d67fa763bab5ab431881bc2d65173ed8504be644bda5397eb287a9",
+      "skillPath": "skills/control-session-orchestrator/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "eval-creator": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "325da94934253c3f0429ed12f2245f3056f9547898c853b90a190dd84ad0fb9e",
+      "skillPath": "skills/eval-creator/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "eval-creator-ci": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "78e378d79c44014bf89590c5775fb20ace89e04174227cba518ae8845e14d085",
+      "skillPath": "skills/eval-creator-ci/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "intent-framed-agent": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "6023924ee6b759bd20e9b0398f61f349672ecf45ed1c29f5a8eaadf3fe437a84",
+      "skillPath": "skills/intent-framed-agent/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "learning-aggregator": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "e32d4f44dd84029df9caa499242f74893995ebac16b939a403b40e30c5b430d3",
+      "skillPath": "skills/learning-aggregator/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "learning-aggregator-ci": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "88884f39072915203419bd5f7ad1e3697715788c8b26b9303d606f97275326a3",
+      "skillPath": "skills/learning-aggregator-ci/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "mcp-builder": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "e900311a2cc23a3764f6a2e84281cf57fe59daeff780510904fafc4feae2ae79",
+      "skillPath": ".agents/skills/mcp-builder/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "morpheus": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "c5fa6b1b17e54b4ea09f25f8b735f126f68fe03d069e0ee1d97a6b05492ff873",
+      "skillPath": "skills/morpheus/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "plan-interview": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "4df95d834d620ba0de6d8c6008c7d2720d7aceff12c691a75b8e03207fcda93a",
+      "skillPath": "skills/plan-interview/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "pre-flight-check": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "849a15e5bfdf2c3d20d8541c88f90b65d30ed93a08110989115e68dcca9780b9",
+      "skillPath": "skills/pre-flight-check/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "self-healing": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "d5248715d62ca1e6086b845db1a17ebb34cbd11da7fedf80b406288b6a04e424",
+      "skillPath": "skills/self-healing/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "self-healing-ci": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "1a158ae41b7e907f49a93d6a73fc639c47450dda9c7b1ac6cd8b756a79613307",
+      "skillPath": "skills/self-healing-ci/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "self-improvement": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "a89a8e5536185744369f07e16ff17be62d3a32969abe02cb51aa195b250f0ecc",
+      "skillPath": "skills/self-improvement/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "self-improvement-ci": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "5a5168f97b1af33bfc5a2aab03803c285ff8d237612dac1d1dabe1e1562cbd8e",
+      "skillPath": "skills/self-improvement-ci/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "session-context": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "d6426929a934396a20a7ef0fad086473044260dc038b5f3ab7eb3b62c056cd9d",
+      "skillPath": "skills/session-context/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "simplify-and-harden": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "63827930024efdb9c2fa1393877d7b4fc6eac40283a16a6ae93a164b503f8c30",
+      "skillPath": "skills/simplify-and-harden/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "simplify-and-harden-ci": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "2c3c66591baa997148f974cceb16bbfdca1f7f376ff5669a4e1a2411f518a34e",
+      "skillPath": "skills/simplify-and-harden-ci/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "skill-creator": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "05c2cc8f813aaa9bf39e95597923f0c0001ba40457627effb84816f5d9862e30",
+      "skillPath": ".agents/skills/skill-creator/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "skill-pipeline": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "a90051f21cfbee1db21bab4f8c410418ee995f052e1431a0d4d3fa49c7c5f381",
+      "skillPath": "skills/skill-pipeline/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "skill-tester": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "f69fe34b4a6e674473240f90c3d835ad7d287424b733caf43c145fd544dea9f3",
+      "skillPath": "skills/skill-tester/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "skill-tester-ci": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "5db2b01d89d5a52c6c84a521a804d3c4b1b7eade607f0c6111b8be6afb4a554d",
+      "skillPath": "skills/skill-tester-ci/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    },
+    "verify-gate": {
+      "commit": "8aaf6e460ab03152a8c4c1aaebe9506acedffb28",
+      "computedHash": "2f4a7f95752783167c35d9eec54812d323d76bbf946f259ee07352f22026de1a",
+      "skillPath": "skills/verify-gate/SKILL.md",
+      "source": "pskoett/pskoett-ai-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

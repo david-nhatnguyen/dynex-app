@@ -61,7 +61,7 @@ export const company = {
   tagline: "Dynamic Power · Trusted Connection",
   motto: "Young · Dynamic · Hardworking · Loyal · Transparent",
   meaning:
-    "DYNEX = Dynamis (power) + Nexus (connection): the power of connection between Southeast Asian makers and American brands.",
+    "DYNEX = Dynamis (power) + Nexus (connection): the power of connection between Southeast Asian makers and global brands.",
   domain: "www.dynex.vn",
   email: "sales@dynex.vn",
   phone: "+84 28 7300 1846",

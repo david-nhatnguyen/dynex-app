@@ -52,6 +52,9 @@ assert.equal(/^a,/.test(css.trim()) || /(?:^|\n)a,\n/.test(css), false);
 assert.equal(css.includes("a.u-anchor-overlay"), false);
 assert.match(css, /:not\(\.dynex-foot__link\)/);
 assert.match(css, /:not\(\.dynex-site__navlink\)/);
+assert.match(css, /:not\(\.dynex-quality__btn\)/);
+assert.match(css, /:not\(\.dynex-contact-cta__btn\)/);
+assert.match(css, /:not\(\.dynex-about__line-link\)/);
 assert.equal(css.includes("<header"), false);
 assert.equal(css.includes("<div"), false);
 

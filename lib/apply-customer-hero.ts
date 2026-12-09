@@ -39,7 +39,7 @@ export function customerHeroHtml() {
       <p class="dynex-hero__sub"${viAttr("Từ thiết kế đến kho hàng của bạn – một đối tác duy nhất, minh bạch hoàn toàn. Chúng tôi kết nối thương hiệu toàn cầu với các nhà máy đã được thẩm định tại Việt Nam và Đông Nam Á.")}>From design to your warehouse – one partner, full transparency. We connect global brands with vetted factories in Vietnam and Southeast Asia.</p>
       <div class="dynex-hero__btns">
         <a class="dynex-hero__btn dynex-hero__btn--lg" href="/contact/"${viAttr("Yêu cầu báo giá")}>Request a Quote</a>
-        <a class="dynex-hero__btn dynex-hero__btn--ghost" href="/services/"${viAttr("Khám phá dịch vụ")}>Explore Services</a>
+        <a class="dynex-hero__btn dynex-hero__btn--ghost" href="/#services"${viAttr("Khám phá dịch vụ")}>Explore Services</a>
       </div>
     </div>
     <div class="dynex-hero__ph"><img src="${HERO_QC_SRC}" alt="Isometric product icons: garden, towing, cargo, molding, and tool design" width="840" height="630" fetchpriority="high" decoding="async" /></div>
@@ -135,42 +135,42 @@ function fillServiceCard(chunk: string, card: (typeof SERVICE_CARDS)[number]) {
 
 const PROCESS_STEPS = [
   {
-    n: "01",
+    n: "1",
     title: "Idea / Drawing",
     titleVi: "Ý tưởng / Bản vẽ",
     body: "You share the product, spec or sample.",
     bodyVi: "Bạn gửi sản phẩm, thông số hoặc mẫu.",
   },
   {
-    n: "02",
+    n: "2",
     title: "Design & Improve",
     titleVi: "Thiết kế & Cải tiến",
     body: "Drawings, prototypes and cost optimization.",
     bodyVi: "Bản vẽ, mẫu thử và tối ưu chi phí.",
   },
   {
-    n: "03",
+    n: "3",
     title: "Factory Sourcing",
     titleVi: "Tìm nhà máy",
     body: "Audit, quotation and supplier selection.",
     bodyVi: "Đánh giá, báo giá và chọn nhà cung cấp.",
   },
   {
-    n: "04",
+    n: "4",
     title: "Production",
     titleVi: "Sản xuất",
     body: "OEM/ODM production with order follow-up.",
     bodyVi: "Sản xuất OEM/ODM, theo dõi đơn hàng.",
   },
   {
-    n: "05",
+    n: "5",
     title: "Quality Control",
     titleVi: "Kiểm soát chất lượng",
     body: "In-production and pre-shipment inspection.",
     bodyVi: "Kiểm tra trong sản xuất và trước khi xuất hàng.",
   },
   {
-    n: "06",
+    n: "6",
     title: "Logistics",
     titleVi: "Logistics",
     body: "Consolidation, export and delivery to your door.",
@@ -178,17 +178,17 @@ const PROCESS_STEPS = [
   },
 ] as const;
 
-/** Six steps using the same card as the service row: number, title, one sentence. */
+/** Six steps — customer `ol.steps` markup (no Hubs `.card` shell). */
 export function customerProcessHtml() {
   const items = PROCESS_STEPS.map(
     (step) =>
-      `<div class="card"><div class="text"><p class="dynex-cap__num">${step.n}</p><div class="title"${viAttr(step.titleVi)}>${encodeText(step.title)}</div><p class="subtitle"${viAttr(step.bodyVi)}>${encodeText(step.body)}</p></div></div>`,
+      `<li><span class="dynex-steps__n" aria-hidden="true">${step.n}</span><h3${viAttr(step.titleVi)}>${encodeText(step.title)}</h3><p${viAttr(step.bodyVi)}>${encodeText(step.body)}</p></li>`,
   ).join("");
   return `<section id="process" class="dynex-steps">
   <div class="dynex-steps__wrap">
     <p class="dynex-eyebrow"${viAttr("Cách chúng tôi làm việc")}>How we work</p>
     <h2${viAttr("Từ ý tưởng đến kho hàng của bạn trong sáu bước")}>From idea to your warehouse in six steps</h2>
-    <div class="content-cards content-cards--capabilities">${items}</div>
+    <ol class="dynex-steps__list">${items}</ol>
   </div>
 </section>`;
 }
@@ -221,7 +221,7 @@ export function applyCustomerProcess(body: string) {
     'id="case-studies-gallery"',
   );
   if (cleared.includes('id="process"')) return cleared;
-  const marker = 'id="manufacturing-capabilities"';
+  const marker = cleared.includes('id="services"') ? 'id="services"' : 'id="manufacturing-capabilities"';
   const idAt = cleared.indexOf(marker);
   if (idAt < 0) return cleared;
   const start = cleared.lastIndexOf('<div class="section--background-light">', idAt);
@@ -242,7 +242,7 @@ export function applyCustomerServices(body: string) {
   const end = findMatchingDivEnd(body, start);
   if (end < 0) return body;
 
-  let section = body.slice(start, end);
+  let section = body.slice(start, end).replace(marker, 'id="services"');
   if (!section.includes("dynex-eyebrow")) {
     section = section.replace(/<h2\b[^>]*id="our-manufacturing-capabilities"[^>]*>/i, (tag) => `${SERVICES_EYEBROW}${tag}`);
   }
@@ -262,10 +262,10 @@ export function customerFooterHtml() {
   <div class="dynex-foot__wrap dynex-foot__row">
     <div class="dynex-foot__col dynex-foot__brand">${logo}<p class="dynex-foot__tag"${viAttr("Kết nối tin cậy")}>Trusted Connection</p></div>
     <div class="dynex-foot__col"><b${viAttr("Dịch vụ")}>Services</b>
-      <a class="dynex-foot__link" href="/services/sourcing-qa/"${viAttr("Tìm nguồn hàng & QA")}>Sourcing &amp; QA</a>
-      <a class="dynex-foot__link" href="/services/logistics/"${viAttr("Dịch vụ Logistics")}>Logistic Services</a>
-      <a class="dynex-foot__link" href="/services/product-design/"${viAttr("Thiết kế sản phẩm")}>Product Design</a>
-      <a class="dynex-foot__link" href="/services/oem-odm/"${viAttr("OEM & ODM")}>OEM &amp; ODM</a></div>
+      <a class="dynex-foot__link" href="/services/#s1"${viAttr("Tìm nguồn hàng & QA")}>Sourcing &amp; QA</a>
+      <a class="dynex-foot__link" href="/services/#s2"${viAttr("Dịch vụ Logistics")}>Logistic Services</a>
+      <a class="dynex-foot__link" href="/services/#s3"${viAttr("Thiết kế sản phẩm")}>Product Design</a>
+      <a class="dynex-foot__link" href="/services/#s4"${viAttr("OEM & ODM")}>OEM &amp; ODM</a></div>
     <div class="dynex-foot__col"><b${viAttr("Công ty")}>Company</b>
       <a class="dynex-foot__link" href="/about/"${viAttr("Về chúng tôi")}>About Us</a>
       <a class="dynex-foot__link" href="/#products"${viAttr("Sản phẩm")}>Products</a>
@@ -336,7 +336,7 @@ export function detailBannerHtml(parts: { title: string; sub: string; image: str
       <p class="dynex-hero__sub">${sub}</p>
       <div class="dynex-hero__btns">
         <a class="dynex-hero__btn dynex-hero__btn--lg" href="/contact/"${viAttr("Yêu cầu báo giá")}>Request a Quote</a>
-        <a class="dynex-hero__btn dynex-hero__btn--ghost" href="/services/"${viAttr("Khám phá dịch vụ")}>Explore Services</a>
+        <a class="dynex-hero__btn dynex-hero__btn--ghost" href="/#services"${viAttr("Khám phá dịch vụ")}>Explore Services</a>
       </div>
     </div>
     <div class="dynex-hero__ph"><img src="${parts.image}" alt="${alt}" width="840" height="630" fetchpriority="high" decoding="async" /></div>

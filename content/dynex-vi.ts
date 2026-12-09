@@ -75,6 +75,7 @@ const EXACT = new Map<string, string>([
   ["OEM & ODM", "OEM & ODM"],
   ["On the ground in Southeast Asia", "Có mặt tại Đông Nam Á"],
   ["Have a product idea or drawing?", "Bạn có ý tưởng hoặc bản vẽ sản phẩm?"],
+  ["Send it to us.", "Gửi cho chúng tôi."],
   ["From idea to your US warehouse in six steps", "Từ ý tưởng đến kho của bạn trong sáu bước"],
   ["Categories we know inside out", "Những nhóm hàng chúng tôi nắm rõ"],
   ["The DYNEX Standard", "Chuẩn DYNEX"],
