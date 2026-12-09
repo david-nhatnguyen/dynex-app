@@ -428,6 +428,8 @@ ol.dynex-steps__list p{
 #products .section__lead > p{text-align:left;max-width:760px}
 .dynex-eyebrow--on-dark{color:${t.orange2} !important}
 .dynex-eyebrow--on-orange{color:${t.blue2} !important}
+.dynex-motto-band__a > .dynex-eyebrow,
+.dynex-quality__left > .dynex-eyebrow{font-size:16px}
 .dynex-quality{background:${t.navy};color:${t.bg};padding:88px 0;font-family:Inter,Arial,sans-serif}
 .dynex-quality__wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .dynex-quality__row{display:flex;flex-wrap:wrap;gap:56px}
