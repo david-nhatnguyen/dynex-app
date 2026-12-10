@@ -51,6 +51,7 @@ const EXACT = new Map<string, string>([
   ["Thank you", "Cảm ơn"],
   ["Back to home", "Về trang chủ"],
   ["Sourcing · Quality · Logistics · Design", "Tìm nguồn hàng · Chất lượng · Logistics · Thiết kế"],
+  ["Your trusted partner - Asia connect", "Đối tác đáng tin — kết nối châu Á"],
   ["Your trusted sourcing & manufacturing partner in Southeast Asia", "Đối tác tìm nguồn hàng và sản xuất đáng tin cậy tại Đông Nam Á"],
   ["Partner factories", "Nhà máy đối tác"],
   ["Years of sourcing experience", "Năm kinh nghiệm tìm nguồn hàng"],

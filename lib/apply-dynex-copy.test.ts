@@ -25,7 +25,7 @@ assert.equal(productLabels[0], "Lawn & Garden");
 assert.equal(productLabels[4], "Tool Design");
 assert.equal(stepLabels[0], "Idea / Drawing");
 assert.equal(stepLabels[5], "Logistics");
-assert.match(next, /Your trusted sourcing &amp; manufacturing partner in Southeast Asia/);
+assert.match(next, /Your trusted partner - Asia connect/);
 assert.match(next, /href="\/cnc-machining\/"/);
 assert.match(next, /data-src="\/cdn\/cnc.webp"/);
 assert.match(next, /class="u-anchor-overlay"/);

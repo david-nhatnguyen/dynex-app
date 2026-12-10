@@ -40,7 +40,7 @@ const sentences = [
 ];
 
 export const copy = new Map<string, string>([
-  ["From prototype parts to production runs", "Your trusted sourcing & manufacturing partner in Southeast Asia"],
+  ["From prototype parts to production runs", "Your trusted partner - Asia connect"],
   ["Instant quoting with free design analysis", "Sourcing · Quality · Logistics · Design"],
   ["100+ combinations of materials & surface finishes", "From design to your US warehouse – one partner, full transparency."],
   ["Quality prototypes and end-use parts in as fast as 1 day", "48+ partner factories across Vietnam and Southeast Asia"],

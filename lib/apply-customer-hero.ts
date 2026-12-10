@@ -35,7 +35,7 @@ export function customerHeroHtml() {
   <div class="dynex-hero__wrap dynex-hero__row">
     <div class="dynex-hero__txt">
       <p class="dynex-hero__eyebrow"${viAttr("Tìm nguồn hàng · Chất lượng · Logistics · Thiết kế")}>Sourcing · Quality · Logistics · Design</p>
-      <h1${viAttr("Đối tác tìm nguồn hàng & sản xuất đáng tin cậy tại Đông Nam Á")}>Your trusted sourcing &amp; manufacturing partner in Southeast Asia</h1>
+      <h1${viAttr("Đối tác đáng tin — kết nối châu Á")}>Your trusted partner - Asia connect</h1>
       <p class="dynex-hero__sub"${viAttr("Từ thiết kế đến kho hàng của bạn – một đối tác duy nhất, minh bạch hoàn toàn. Chúng tôi kết nối thương hiệu toàn cầu với các nhà máy đã được thẩm định tại Việt Nam và Đông Nam Á.")}>From design to your warehouse – one partner, full transparency. We connect global brands with vetted factories in Vietnam and Southeast Asia.</p>
       <div class="dynex-hero__btns">
         <a class="dynex-hero__btn dynex-hero__btn--lg" href="/contact/"${viAttr("Yêu cầu báo giá")}>Request a Quote</a>
