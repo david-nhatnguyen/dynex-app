@@ -3,22 +3,16 @@
   "private": true,
   "packageManager": "pnpm@10.33.2",
   "scripts": {
-    "dev": "NEXT_DIST_DIR=.next-dev next dev --port 3456",
-    "build": "node scripts/materialize-public.mjs && next build",
-    "start": "next start --port 3456",
-    "test": "tsx content/resolve-page.test.ts && tsx lib/script-type.test.ts && tsx lib/apply-dynex-copy.test.ts && tsx lib/dynex-brand-colors.test.ts && tsx lib/hydrate-lazy-assets.test.ts && tsx lib/apply-dynex-logo.test.ts && tsx lib/core-page.test.ts && tsx lib/apply-customer-hero.test.ts && tsx lib/dynex-lang.test.ts && tsx lib/dynex-hash-scroll.test.ts && tsx lib/apply-specialist-categories.test.ts && tsx lib/apply-home-sections.test.ts && tsx lib/apply-customer-about.test.ts && tsx lib/apply-customer-services-page.test.ts && tsx lib/apply-customer-contact.test.ts",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "next": "^15.5.6",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "dev": "node scripts/serve-site.mjs",
+    "start": "node scripts/serve-site.mjs",
+    "build": "node -e \"require('fs').accessSync('web/index.html')\"",
+    "build:static": "python3 scripts/phase2-build.py",
+    "build:theme": "node scripts/build-theme-css.mjs",
+    "test": "python3 tests/qa/check-static.py",
+    "test:static": "python3 tests/qa/check-static.py",
+    "test:visual": "node tests/visual/capture.mjs --sides web --pages /,/about/,/services/,/contact/,/thank-you/,/404.html"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0",
-    "@types/react": "^19.1.12",
-    "@types/react-dom": "^19.1.9",
-    "tsx": "^4.23.15",
-    "typescript": "^5.9.2"
+    "postcss": "8.4.31"
   }
 }

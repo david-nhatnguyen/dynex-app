@@ -79,10 +79,11 @@ tmp/
 # local only — customer HTML, agent rules, not part of the app
 not_commit/
 
-# mirror download and unused HTML. Files stay on disk.
-# Core-page photos under site/cdn/ are force-added; the rest of the mirror stays ignored.
-site/cdn/
-site/dynex/
+# template mirror the static site was converted from; kept on disk only
+site/
+
+# visual test screenshots
+tests/visual/out/
 
 # one-off harvest scripts and the customer mockup
 fetch-pages.py
