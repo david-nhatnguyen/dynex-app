@@ -154,6 +154,18 @@ PRODUCTS = [
     ("dynex-product-tool-design", "Tool Design", "Thiết kế khuôn &amp; dụng cụ", "Mold and fixture design, built to cut cost.", "Thiết kế khuôn và đồ gá, tối ưu để giảm chi phí."),
 ]
 
+# Product photo slideshow on the home page (section #product-gallery), in this order.
+# To add the client's own product photos: put the file in scripts/web-src/photos/ and add a row.
+PRODUCT_GALLERY = [
+    # photo in PHOTOS, EN caption, VI caption
+    ("product-lawn-garden.jpg", "Lawn &amp; Garden", "Sân vườn"),
+    ("product-towing.jpg", "Towing", "Kéo xe (Towing)"),
+    ("product-cargo.jpg", "Cargo Management", "Chằng buộc hàng hóa"),
+    ("product-injection.jpg", "Plastic Injection Molding", "Ép nhựa"),
+    ("product-tool-design.jpg", "Tool Design", "Thiết kế khuôn &amp; dụng cụ"),
+]
+
+
 SERVICES = [
     # slug, image, EN name, VI name, EN tagline, VI tagline
     ("sourcing-qa", "dynex-service-sourcing", "Sourcing &amp; Quality Assurance", "Tìm nguồn hàng &amp; Đảm bảo chất lượng",
@@ -614,6 +626,33 @@ def home() -> str:
   <div class="content-cards content-cards--capabilities content-cards--products">
 {chr(10).join(pcards)}
 </div>"""))
+
+    # Product photo slideshow: crossfades on its own, pauses on hover/focus, has arrows and dots
+    n = len(PRODUCT_GALLERY)
+    slides, dots = [], []
+    for i, (src, en, v) in enumerate(PRODUCT_GALLERY):
+        url = brand_image(src, f"dynex-gallery-{Path(src).stem}", 1600, (16, 9))
+        active = " is-active" if i == 0 else ""
+        slides.append(f"""      <figure class="dynex-slideshow__slide{active}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}"{"" if i == 0 else ' aria-hidden="true"'}>
+        {img(url, html.unescape(en), html.unescape(v))}
+        {T("figcaption", en, v, ' class="dynex-slideshow__caption"')}
+      </figure>""")
+        current = ' aria-current="true"' if i == 0 else ""
+        dots.append(f'<button type="button" class="dynex-slideshow__dot{active}" data-slide-to="{i}" aria-label="{i + 1} / {n}"{current}></button>')
+    out.append(section("product-gallery", f"""            <div class="section__lead">
+{label("Product gallery", "Hình ảnh sản phẩm")}
+{T("h2", "A closer look at our product lines", "Cận cảnh các dòng sản phẩm", ' id="product-gallery-title"')}
+            </div>
+  <div class="dynex-slideshow" data-slideshow data-interval="4000" role="region" aria-roledescription="carousel" aria-labelledby="product-gallery-title">
+    <div class="dynex-slideshow__viewport" aria-live="off">
+{chr(10).join(slides)}
+      <button type="button" class="dynex-slideshow__arrow dynex-slideshow__arrow--prev" data-slide-prev><span class="material-icons" data-icon="chevron_left" aria-hidden="true"></span>{T("span", "Previous photo", "Ảnh trước", ' class="dynex-sr"')}</button>
+      <button type="button" class="dynex-slideshow__arrow dynex-slideshow__arrow--next" data-slide-next><span class="material-icons" data-icon="chevron_right" aria-hidden="true"></span>{T("span", "Next photo", "Ảnh sau", ' class="dynex-sr"')}</button>
+    </div>
+    <div class="dynex-slideshow__bar">
+      <div class="dynex-slideshow__dots">{"".join(dots)}</div>
+    </div>
+  </div>""", "section--background-light"))
 
     # Why DYNEX -> template "Instant, online quotes" (text + list + image, grey band)
     reasons = [

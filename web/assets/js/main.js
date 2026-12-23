@@ -275,6 +275,83 @@
     update();
   }
 
+  /* ---------- Product photo slideshow ----------
+     Moves to the next photo every data-interval ms (crossfade in CSS). Pauses while the
+     pointer or keyboard focus is on it and while the tab is hidden. Arrows, dots and swipe change the photo. Starts paused under reduced motion. */
+  function initSlideshows() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-slideshow]"), function (el) {
+      var slides = el.querySelectorAll(".dynex-slideshow__slide");
+      var dots = el.querySelectorAll("[data-slide-to]");
+      var pauseBtn = el.querySelector("[data-slide-pause]");
+      var n = slides.length;
+      if (n < 2) return;
+      var delay = parseInt(el.getAttribute("data-interval"), 10) || 4000;
+      var current = 0, timer = null, hovering = false, userPaused = reduce;
+
+      function show(i) {
+        current = (i + n) % n;
+        for (var k = 0; k < n; k++) {
+          var on = k === current;
+          slides[k].classList.toggle("is-active", on);
+          if (on) slides[k].removeAttribute("aria-hidden");
+          else slides[k].setAttribute("aria-hidden", "true");
+          if (dots[k]) {
+            dots[k].classList.toggle("is-active", on);
+            if (on) dots[k].setAttribute("aria-current", "true");
+            else dots[k].removeAttribute("aria-current");
+          }
+        }
+      }
+      function stop() { clearTimeout(timer); timer = null; }
+      function schedule() {
+        stop();
+        if (userPaused || hovering || doc.hidden) return;
+        timer = setTimeout(function () { show(current + 1); schedule(); }, delay);
+      }
+      function go(i) { show(i); schedule(); }
+      function syncPause() {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        var icon = pauseBtn.querySelector(".material-icons");
+        if (icon) icon.setAttribute("data-icon", userPaused ? "play_arrow" : "pause");
+      }
+
+      var prev = el.querySelector("[data-slide-prev]");
+      var next = el.querySelector("[data-slide-next]");
+      if (prev) prev.addEventListener("click", function () { go(current - 1); });
+      if (next) next.addEventListener("click", function () { go(current + 1); });
+      Array.prototype.forEach.call(dots, function (d) {
+        d.addEventListener("click", function () { go(parseInt(d.getAttribute("data-slide-to"), 10)); });
+      });
+      if (pauseBtn) pauseBtn.addEventListener("click", function () {
+        userPaused = !userPaused; syncPause(); schedule();
+      });
+      el.addEventListener("mouseenter", function () { hovering = true; stop(); });
+      el.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+      el.addEventListener("focusin", function () { hovering = true; stop(); });
+      el.addEventListener("focusout", function (e) {
+        if (!el.contains(e.relatedTarget)) { hovering = false; schedule(); }
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+      });
+      var x0 = null;
+      el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      el.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      doc.addEventListener("visibilitychange", schedule);
+
+      syncPause();
+      schedule();
+    });
+  }
+
   function ready(fn) {
     if (doc.readyState !== "loading") fn();
     else doc.addEventListener("DOMContentLoaded", fn);
@@ -288,6 +365,7 @@
     initLanguageDropdown();
     initGalleries();
     initHeroToggle();
+    initSlideshows();
     initToTop();
   });
 })();

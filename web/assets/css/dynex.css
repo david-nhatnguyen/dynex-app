@@ -149,3 +149,31 @@ html.dynex-theme-anim *::after {
 /* The header Get a Quote button (removed at the customer's request) used to push the
    hamburger to the right edge with margin-left:auto; the hamburger now does that itself. */
 .h3d-navbar__brand .h3d-navbar__hamburger{margin-left:auto}
+
+/* Product photo slideshow (home #product-gallery): photos crossfade on their own every few seconds */
+.dynex-slideshow{max-width:min(1280px,calc((100vh - 200px) * 16 / 9));margin:0 auto}
+.dynex-slideshow__viewport{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#111}
+.dynex-slideshow__slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.dynex-slideshow__slide.is-active{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+.dynex-slideshow__slide img{display:block;width:100%;height:100%;object-fit:cover}
+.dynex-slideshow__caption{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;color:#fff;font-weight:700;font-size:20px;line-height:28px;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0))}
+.dynex-slideshow__arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#000;cursor:pointer;transition:background .2s}
+.dynex-slideshow__arrow:hover,.dynex-slideshow__arrow:focus-visible{background:#fff}
+.dynex-slideshow__arrow--prev{left:16px}
+.dynex-slideshow__arrow--next{right:16px}
+.dynex-slideshow__bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.dynex-slideshow__dots{display:flex;gap:4px}
+.dynex-slideshow__dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.dynex-slideshow__dot::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(0,0,0,.25);transition:background .2s,transform .2s}
+.dynex-slideshow__dot.is-active::before{background:#F26B1D;transform:scale(1.2)}
+@media (max-width:768px){
+  .dynex-slideshow{max-width:100%}
+  .dynex-slideshow__viewport{aspect-ratio:4/3;border-radius:6px}
+  .dynex-slideshow__caption{font-size:16px;line-height:24px;padding:36px 16px 14px}
+  .dynex-slideshow__arrow{width:36px;height:36px}
+  .dynex-slideshow__arrow--prev{left:8px}
+  .dynex-slideshow__arrow--next{right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dynex-slideshow__slide,.dynex-slideshow__slide.is-active{transition:none}
+}
