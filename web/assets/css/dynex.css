@@ -134,3 +134,18 @@ html.dynex-theme-anim *::after {
 .dynex-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:768px){.dynex-to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.dynex-to-top,.dynex-to-top.is-visible{transition:none;transform:none}}
+
+/* The word DYNEX in text, drawn like the logo (see WORDMARK in phase2-build.py).
+   Sized so "DYNE" has the cap height of the surrounding text and sits on its baseline. */
+.dynex-word{display:inline-block;white-space:nowrap}
+.dynex-word__mark{display:inline-block;width:4em;height:1.03em;vertical-align:-.118em;overflow:visible}
+
+/* Home hero: company values in place of the two buttons */
+.dynex-values{margin:24px 0 16px}
+.dynex-values .dynex-values__label{margin:0 0 4px}
+.dynex-values .dynex-values__line{margin:0;color:#fff;font-weight:700;font-size:18px;line-height:28px}
+/* About hero: name meaning under the intro */
+.dark-wrap .dynex-name-meaning{margin-top:16px}
+/* The header Get a Quote button (removed at the customer's request) used to push the
+   hamburger to the right edge with margin-left:auto; the hamburger now does that itself. */
+.h3d-navbar__brand .h3d-navbar__hamburger{margin-left:auto}

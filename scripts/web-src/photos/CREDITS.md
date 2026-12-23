@@ -6,8 +6,8 @@ Attribution is not required; it is kept here so each photo can be traced.
 | File | What it shows | Photographer | Source |
 |---|---|---|---|
 | hero-cnc-lathe.jpg | Close-up of a CNC lathe machining a steel shaft, no people | [@sven_daniel](https://unsplash.com/@sven_daniel) | https://unsplash.com/photos/eaanLTG7TCU |
-| about-factory-floor.jpg | Factory floor with machines and yellow lanes | [@mgrhotelmaangement](https://unsplash.com/@mgrhotelmaangement) | https://unsplash.com/photos/HNLlzPGbTBM |
-| who-molding-plant.jpg | Plastics factory with molding machines | [@adititoys](https://unsplash.com/@adititoys) | https://unsplash.com/photos/J5DO_DiE3IY |
+| about-modern-line.jpg | Modern automated production line in a clean factory hall, no people | [@homaappliances](https://unsplash.com/@homaappliances) | https://unsplash.com/photos/pWUyHVJgLhg |
+| who-qc-line.jpg | Inspectors checking parts under microscopes on a clean inspection line | [@glsun](https://unsplash.com/@glsun) | https://unsplash.com/photos/WNX6uk-1LV4 |
 | why-fabrication-hall.jpg | Fabrication hall with equipment and workers | [@tecnic](https://unsplash.com/@tecnic) | https://unsplash.com/photos/K7MOLaw4iV0 |
 | qc-caliper.jpg | Digital caliper measuring a metal part | [@hanswestbeek](https://unsplash.com/@hanswestbeek) | https://unsplash.com/photos/_luiFaaZU6k |
 | motto-port.jpg | Container port with cranes at dusk | [@timelabpro](https://unsplash.com/@timelabpro) | https://unsplash.com/photos/sWOvgOOFk1g |

@@ -94,6 +94,34 @@ def logo_svg(height: int, width: int) -> str:
     )
 
 
+# The word DYNEX in page text is drawn like the logo (customer request): same lettering, X in
+# blue + orange. "DYNE" takes the text colour; the real word stays in the markup for SEO and screen readers.
+WORDMARK = (
+    '<span class="dynex-word"><span class="dynex-sr">DYNEX</span>'
+    f'<svg class="dynex-word__mark" aria-hidden="true" focusable="false" viewBox="0 6 {LOGO_W} 70">'
+    f'{LOGO_PATHS.format(fill="currentColor")}</svg></span>'
+)
+_TAG = re.compile(r"(<[^>]+>)")
+_DATA_VI = re.compile(r'( data-vi=")([^"]*)(")')
+
+
+def wordmark(markup: str) -> str:
+    """Swap the word DYNEX in text (and in data-vi copies) for WORDMARK. Tags, other attributes and scripts are left alone."""
+    out, skip = [], False
+    for part in _TAG.split(markup):
+        if part.startswith("<"):
+            low = part.lower()
+            if low.startswith(("<script", "<style", "<title")):
+                skip = True
+            elif low.startswith(("</script", "</style", "</title")):
+                skip = False
+            part = _DATA_VI.sub(lambda m: m[1] + html.escape(wordmark(html.unescape(m[2])), quote=True) + m[3], part)
+        elif not skip:
+            part = re.sub(r"\bDYNEX\b", WORDMARK, part)
+        out.append(part)
+    return "".join(out)
+
+
 FLAG_EN = """<svg aria-hidden="true" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect y="85.331" style="fill:#F0F0F0;" width="512" height="341.337"/><rect y="85.331" style="fill:#D80027;" width="512" height="37.9"/><rect y="161.3" style="fill:#D80027;" width="512" height="37.9"/><rect y="237" style="fill:#D80027;" width="512" height="37.9"/><rect y="313" style="fill:#D80027;" width="512" height="37.9"/><rect y="388.7" style="fill:#D80027;" width="512" height="37.9"/><rect y="85.331" style="fill:#2E52B2;" width="256" height="183.8"/></svg>"""
 FLAG_VI = """<svg aria-hidden="true" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect y="85.331" style="fill:#D80027;" width="512" height="341.337"/><polygon style="fill:#FFDA44;" points="256,157.4 279.7,230.3 356.3,230.3 294.3,275.3 318,348.2 256,303.1 194,348.2 217.7,275.3 155.7,230.3 232.3,230.3"/></svg>"""
 
@@ -106,11 +134,16 @@ ARROW = '<i class="material-icons" data-icon="arrow_forward"></i>'
 NAV = [
     ("/about/", "About", "Giới thiệu", "Who we are and what DYNEX means", "Chúng tôi là ai và DYNEX có ý nghĩa gì"),
     ("/services/", "Services", "Dịch vụ", "Four services, one accountable partner", "Bốn dịch vụ, một đối tác chịu trách nhiệm"),
-    ("/#products", "Products", "Sản phẩm", "Categories we know inside out", "Những nhóm hàng chúng tôi nắm rõ"),
-    ("/#process", "How We Work", "Quy trình", "From idea to your warehouses in six steps", "Từ ý tưởng đến kho hàng của bạn trong sáu bước"),
-    ("/#quality", "Quality", "Chất lượng", "See exactly what you get before it ships", "Thấy rõ hàng hóa của bạn trước khi xuất"),
+    ("/#products", "Product Line", "Dòng sản phẩm", "Categories we know inside out", "Những nhóm hàng chúng tôi nắm rõ"),
     ("/contact/", "Contact", "Liên hệ", "Send us your product idea or drawing", "Gửi ý tưởng hoặc bản vẽ sản phẩm của bạn"),
 ]
+
+NAME_MEANING = (
+    "<strong>DYN</strong>amis + <strong>N</strong>EXus. <strong>Dynamis</strong> (Greek) means power and capability. <strong>Nexus</strong> (Latin) means connection. The final X is the point where the two cross: the blue stroke is connection, the orange arrow is growth.",
+    "<strong>DYN</strong>amis + <strong>N</strong>EXus. <strong>Dynamis</strong> (tiếng Hy Lạp) nghĩa là sức mạnh và năng lực. <strong>Nexus</strong> (tiếng Latin) nghĩa là kết nối. Chữ X cuối là điểm giao nhau của cả hai: nét xanh là kết nối, mũi tên cam là tăng trưởng.",
+)
+
+VALUES_LINE = ("Young · Dynamic · Hardworking · Loyal · Transparent", "Trẻ · Năng động · Chịu khó · Trung thành · Minh bạch")
 
 PRODUCTS = [
     # image, EN name, VI name, EN line, VI line
@@ -236,7 +269,6 @@ def header(active: str) -> str:
     <a href="/" class="u-link-unstyled" style="display: flex; margin-bottom: 10.5px; margin-top: 8.5px" aria-label="DYNEX home">
       {logo_svg(48, 123)}
     </a>
-    <a class="h3d-button h3d-button--s h3d-button--primary h3d-navbar__primary-cta" href="/contact/"{vi("Nhận báo giá")}>Get a Quote</a>
     <span id="navbar__hamburger" class="h3d-navbar__hamburger icon" role="button" tabindex="0" aria-label="Menu" aria-controls="navbar__menu" aria-expanded="false">
       <svg id="menu" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="currentColor"/></svg>
       <svg id="close" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg>
@@ -247,11 +279,6 @@ def header(active: str) -> str:
       <div class="h3d-navbar__end util-text-extra-small">
         <div class="h3d-navbar__main-links">
 {nav}
-        </div>
-        <div class="h3d-navbar__item h3d-navbar__item--cta2">
-          <a class="h3d-navbar__link h3d-navbar__link--button h3d-button h3d-button--s h3d-button--primary" href="/contact/">
-            {T("p", "Get a Quote", "Nhận báo giá")}
-          </a>
         </div>
       </div>
     </div>
@@ -318,7 +345,7 @@ def footer() -> str:
           <ul class="footer-menu__list">
           {T("li", "Company", "Công ty", ' class="footer-menu__title u-text-white"')}
           <li><a class="footer-menu__link" href="/about/"{vi("Về chúng tôi")}>About Us</a></li>
-          <li><a class="footer-menu__link" href="/#products"{vi("Sản phẩm")}>Products</a></li>
+          <li><a class="footer-menu__link" href="/#products"{vi("Dòng sản phẩm")}>Product Line</a></li>
           <li><a class="footer-menu__link" href="/#process"{vi("Quy trình")}>How We Work</a></li>
           <li><a class="footer-menu__link" href="/#quality"{vi("Chất lượng")}>Quality</a></li>
           </ul>
@@ -336,7 +363,7 @@ def footer() -> str:
   <section class="section section--extra-large section--no-margin  u-margin-bottom-4">
     <hr class="panel__separator panel__separator-grey u-margin-top-4 footer__separator">
     <div class="footer__bottom">
-      <span class="footer__copyright">© 2026 DYNEX · www.dynex.vn</span>
+      <span class="footer__copyright">© 2026 {WORDMARK} · www.dynex.vn</span>
     </div>
   </section>
 </footer>"""
@@ -390,7 +417,7 @@ def page(route: str, active: str, title: str, title_vi: str, desc: str, body: st
 {header(active)}
 <main id="content">
   <div class="container">
-{body}
+{wordmark(body)}
   </div>
 </main>
 {footer()}
@@ -474,8 +501,10 @@ def home() -> str:
 {lis}
                 </ul>
               </div>
-              <a href="/contact/" class="h3d-button h3d-button--primary h3d-button--l"{vi("Yêu cầu báo giá")}>Request a Quote</a>
-              <a href="/services/" class="h3d-button h3d-button--grey-outline h3d-button--production"{vi("Khám phá dịch vụ")}>Explore Services</a>
+              <div class="dynex-values">
+                {T("p", "Our values", "Giá trị của chúng tôi", ' class="u-text-subtle-on-black dynex-values__label"')}
+                {T("p", VALUES_LINE[0], VALUES_LINE[1], ' class="dynex-values__line"')}
+              </div>
               <small class="after-button-subtitle">
                 {LOCK}
                 {T("span", "Your designs stay confidential, with NDA on request", "Thiết kế của bạn được bảo mật, ký NDA nếu bạn yêu cầu")}
@@ -579,7 +608,7 @@ def home() -> str:
     </div>
   </div>""")
     out.append(section("products", f"""            <div class="section__lead">
-{label("Products", "Sản phẩm")}
+{label("Product Line", "Dòng sản phẩm")}
 {T("h2", "Categories we know inside out", "Những nhóm hàng chúng tôi nắm rõ")}
             </div>
   <div class="content-cards content-cards--capabilities content-cards--products">
@@ -611,39 +640,6 @@ def home() -> str:
   </div>
 </div>""", "section--background-gray"))
 
-    # Transparent quality -> template "The production process explained" (light-blue card, text + link + image)
-    qc = brand_image("qc-caliper.jpg", "dynex-qc-report", 1280, (16, 9))
-    out.append(section("quality-reports", f"""  <div class="content-image-with-text--cta-block">
-  <div class="content">
-    <div class="rich-text">
-      <div class="">
-{label("Transparent quality", "Chất lượng minh bạch")}
-{T("h2", "<strong>See exactly what you get before it ships</strong>", "<strong>Thấy rõ hàng hóa của bạn trước khi xuất</strong>")}
-  {T("p", "Every order comes with photo-based inspection reports. Issues are followed up until closed, and suppliers are rated on a scorecard.", "Mỗi đơn hàng đều có báo cáo kiểm tra bằng hình ảnh. Các vấn đề được theo dõi đến khi khép lại, và nhà cung cấp được chấm điểm bằng scorecard.")}
-      </div>
-    </div>
-      <a href="/contact/" class="h3d-button--link-with-arrow"><span{vi("Yêu cầu báo cáo QC mẫu")}>Request a Sample QC Report</span>{ARROW}</a>
-  </div>
-  <div class="image">
-      {img(qc, "Measuring a machined part with a digital caliper", "Đo chi tiết gia công bằng thước cặp điện tử")}
-  </div>
-</div>"""))
-
-    # Motto -> template "Parts in 1 day" (text left, image right)
-    lineup = brand_image("motto-port.jpg", "dynex-product-lineup", 1152)
-    out.append(section("motto", f"""  <div class="image-with-text ">
-  <div class="content content-text ">
-{label("Our motto", "Phương châm của chúng tôi")}
-{T("h2", "<strong>Young · Dynamic · Hardworking · Loyal · Transparent</strong>", "<strong>Trẻ · Năng động · Chịu khó · Trung thành · Minh bạch</strong>")}
-  {T("p", "DYNEX = <strong>Dynamis</strong> (power) + <strong>Nexus</strong> (connection): the power of connection between Southeast Asian makers and global brands.", "DYNEX = <strong>Dynamis</strong> (sức mạnh) + <strong>Nexus</strong> (kết nối): sức mạnh kết nối giữa nhà sản xuất Đông Nam Á và thương hiệu toàn cầu.")}
-  </div>
-  <div class="image">
-    {img(lineup, "Container port with cranes loading cargo ships", "Cảng container với cần cẩu bốc xếp tàu hàng")}
-  </div>
-</div>"""))
-
-    out.append(cta_dark("Have a product idea or drawing? Send it to us.", "Bạn có ý tưởng hoặc bản vẽ sản phẩm? Hãy gửi cho chúng tôi.", "Request a Quote", "Yêu cầu báo giá", "/contact/"))
-
     ld = [
         ORG,
         {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": SITE_URL + "/", "name": "DYNEX",
@@ -658,13 +654,13 @@ def home() -> str:
 
 
 def about() -> str:
-    hero = brand_image("about-factory-floor.jpg", "dynex-about-hero", 1280, (16, 9))
-    who = brand_image("who-molding-plant.jpg", "dynex-who-we-are", 1280, (16, 9))
+    hero = brand_image("about-modern-line.jpg", "dynex-about-hero", 1280, (16, 9))
+    who = brand_image("who-qc-line.jpg", "dynex-who-we-are", 1280, (16, 9))
     out = [f"""  <div class="cnc-hero cnc-hero--with-image">
   <div class="container">
     <div class="image-container">
       <div class="image">
-        {img(hero, "Factory floor with machines and marked walkways", "Xưởng sản xuất với máy móc và lối đi được kẻ vạch", 'fetchpriority="high" id="hero-img"')}
+        {img(hero, "Modern automated production line in a clean, bright factory hall", "Dây chuyền sản xuất tự động trong xưởng hiện đại, sạch và sáng", 'fetchpriority="high" id="hero-img"')}
       </div>
     </div>
     <div class="content">
@@ -673,6 +669,7 @@ def about() -> str:
           <div class="dark-wrap">
             {T("h1", "About DYNEX", "Về DYNEX")}
   {T("p", "The power of connection between Southeast Asian makers and global brands. DYNEX is a sourcing and quality partner based in Ho Chi Minh City, serving buyers worldwide.", "Sức mạnh kết nối giữa nhà sản xuất Đông Nam Á và thương hiệu toàn cầu. DYNEX là đối tác tìm nguồn hàng và chất lượng có trụ sở tại TP. Hồ Chí Minh, phục vụ khách hàng trên toàn thế giới.")}
+  {T("p", NAME_MEANING[0], NAME_MEANING[1], ' class="dynex-name-meaning"')}
               <small class="after-button-subtitle">
                 {LOCK}
             {T("span", "Your designs stay confidential, with NDA on request", "Thiết kế của bạn được bảo mật, ký NDA nếu bạn yêu cầu")}
@@ -690,19 +687,7 @@ def about() -> str:
   {T("p", f"Our team brings {COMPANY['years']} years of hands-on experience sourcing for global buyers.", f"Đội ngũ của chúng tôi có {COMPANY['years']} năm kinh nghiệm tìm nguồn hàng cho khách hàng toàn cầu.")}
   </div>
   <div class="image">
-    {img(who, "Plastics factory with injection molding machines", "Nhà máy nhựa với các máy ép phun")}
-  </div>
-</div>"""))
-
-    logo_card = "/assets/img/dynex-name-card.svg"
-    IMAGES[logo_card] = (1152, 864)
-    out.append(section("our-name", f"""  <div class="image-with-text  content-image-with-text--right ">
-  <div class="content content-text  content-text--right ">
-{T("h2", "What does the name mean?", "Tên DYNEX có ý nghĩa gì?")}
-  {T("p", "<strong>DYN</strong>amis + <strong>N</strong>EXus. <strong>Dynamis</strong> (Greek) means power and capability. <strong>Nexus</strong> (Latin) means connection. The final X is the point where the two cross: the blue stroke is connection, the orange arrow is growth.", "<strong>DYN</strong>amis + <strong>N</strong>EXus. <strong>Dynamis</strong> (tiếng Hy Lạp) nghĩa là sức mạnh và năng lực. <strong>Nexus</strong> (tiếng Latin) nghĩa là kết nối. Chữ X cuối là điểm giao nhau của cả hai: nét xanh là kết nối, mũi tên cam là tăng trưởng.")}
-  </div>
-  <div class="image">
-    {img(logo_card, "DYNEX logo: a blue stroke for connection crossed by an orange arrow for growth", "Logo DYNEX: nét xanh là kết nối, mũi tên cam là tăng trưởng")}
+    {img(who, "Quality inspectors checking parts under microscopes on a clean inspection line", "Nhân viên kiểm tra chất lượng soi chi tiết bằng kính hiển vi trên chuyền kiểm tra sạch")}
   </div>
 </div>"""))
 
@@ -734,25 +719,6 @@ def about() -> str:
 {chr(10).join(cards)}
   </div>"""))
 
-    values = [
-        ("Young", "Trẻ", "Fresh thinking and energy, open to new ways of working.", "Tư duy và năng lượng mới, cởi mở với cách làm mới."),
-        ("Dynamic", "Năng động", "We act fast and adapt to what each order needs.", "Hành động nhanh và thích ứng theo từng đơn hàng."),
-        ("Hardworking", "Chịu khó", "We go to the factory, check in person and follow through.", "Đến tận nhà máy, kiểm tra tận nơi và theo đến cùng."),
-        ("Loyal", "Trung thành", "We stay with our partners and put our clients' interests first.", "Gắn bó với đối tác và đặt lợi ích khách hàng lên trước."),
-        ("Transparent", "Minh bạch", "Clear pricing, honest reports and open communication.", "Giá rõ ràng, báo cáo trung thực và trao đổi cởi mở."),
-    ]
-    vp = "<br><br>".join(f"<strong>{a}.</strong> {c}" for a, _, c, _ in values)
-    vpv = "<br><br>".join(f"<strong>{b}.</strong> {d}" for _, b, _, d in values)
-    out.append(section("values", f"""  <div class="">
-    <div class="section">
-      <div class="content-text">
-{label("Our values", "Giá trị của chúng tôi")}
-{T("h2", "Young · Dynamic · Hardworking · Loyal · Transparent", "Trẻ · Năng động · Chịu khó · Trung thành · Minh bạch")}
-  {T("p", vp, vpv)}
-      </div>
-    </div>
-  </div>"""))
-    out.append(cta_dark("Let's talk about your next product.", "Hãy trao đổi về sản phẩm tiếp theo của bạn.", "Contact Us", "Liên hệ chúng tôi", "/contact/"))
     ld = [ORG, {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE_URL + "/about/", "name": "About DYNEX",
                 "about": {"@id": f"{SITE_URL}/#organization"}}, crumbs(("Home", "/"), ("About", "/about/"))]
     return page("/about/", "/about/", "About DYNEX – Sourcing & Quality Partner in Vietnam", "Giới thiệu – DYNEX",
@@ -833,10 +799,6 @@ def services() -> str:
     {img(f"/assets/img/{im}.webp", html.unescape(en), "")}
   </div>
 </div>"""))
-    out.append(cta_dark("Not sure which service you need?", "Bạn chưa chắc cần dịch vụ nào?",
-                        "Get a Quote", "Nhận báo giá", "/contact/",
-                        "Tell us about your product. We will suggest the right starting point.",
-                        "Hãy cho chúng tôi biết về sản phẩm của bạn. Chúng tôi sẽ đề xuất điểm bắt đầu phù hợp."))
     ld = [ORG, crumbs(("Home", "/"), ("Services", "/services/"))] + [
         {"@context": "https://schema.org", "@type": "Service", "name": html.unescape(s[2]), "description": s[4],
          "url": f"{SITE_URL}/services/#{s[0]}", "provider": {"@id": f"{SITE_URL}/#organization"}, "areaServed": "Worldwide"}
@@ -993,17 +955,11 @@ def write_static() -> None:
     (a / "dynex-logo.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{LOGO_W}" height="90" viewBox="0 0 {LOGO_W} 90">{LOGO_PATHS.format(fill="#0E1B2C")}</svg>\n'
     )
-    # Name card for "What does the name mean?": the logo on the template's light card grey
-    (a / "dynex-name-card.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="864" viewBox="0 0 1152 864">'
-        '<rect width="1152" height="864" fill="#F7F7F7"/>'
-        f'<g transform="translate({(1152 - 2 * LOGO_W) // 2},327) scale(2)">{LOGO_PATHS.format(fill="#000000")}</g></svg>\n'
-    )
     shutil.copy2(BRAND / "favicon.svg", a / "favicon.svg")
     for p in ("android-icon-192x192.png",):
         shutil.copy2(BRAND / p, a / p)
-    # Open Graph image 1200x630 from the factory-floor photo
-    im = Image.open(PHOTOS / "about-factory-floor.jpg").convert("RGB")
+    # Open Graph image 1200x630 from the About hero photo
+    im = Image.open(PHOTOS / "about-modern-line.jpg").convert("RGB")
     w = im.width
     h = round(w * 630 / 1200)
     top = (im.height - h) // 2
