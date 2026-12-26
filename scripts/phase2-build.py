@@ -31,6 +31,7 @@ COMPANY = {
     "email": "sales@dynex.vn",
     "phone": "+84 28 7300 1846",
     "phone_href": "+842873001846",
+    "wechat": "",  # WeChat ID from the client; the Contact page shows it once this is filled in
     "street": "Level 8, 36 Nguyen Hue, Ben Nghe, District 1",
     "city": "Ho Chi Minh City",
     "country": "Vietnam",
@@ -358,7 +359,6 @@ def footer() -> str:
           {T("li", "Company", "Công ty", ' class="footer-menu__title u-text-white"')}
           <li><a class="footer-menu__link" href="/about/"{vi("Về chúng tôi")}>About Us</a></li>
           <li><a class="footer-menu__link" href="/#products"{vi("Dòng sản phẩm")}>Product Line</a></li>
-          <li><a class="footer-menu__link" href="/#process"{vi("Quy trình")}>How We Work</a></li>
           <li><a class="footer-menu__link" href="/#quality"{vi("Chất lượng")}>Quality</a></li>
           </ul>
       </div>
@@ -367,8 +367,6 @@ def footer() -> str:
           {T("li", "Contact", "Liên hệ", ' class="footer-menu__title u-text-white"')}
           <li><a class="footer-menu__link" href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></li>
           <li><a class="footer-menu__link" href="tel:{COMPANY['phone_href']}">{COMPANY['phone']}</a></li>
-          {T("li", f"{COMPANY['street']}, {COMPANY['city']}, {COMPANY['country']}", f"{COMPANY['street']}, TP. Hồ Chí Minh, Việt Nam", ' class="footer-menu__link"')}
-          <li><a class="footer-menu__link" href="/contact/"{vi("Nhận báo giá")}>Get a Quote</a></li>
           </ul>
       </div>
 </section>
@@ -485,9 +483,9 @@ def home() -> str:
     lis = "\n".join(f"                  <li>{T('p', en, v)}</li>" for en, v in bullets)
     stats = [
         (COMPANY["factories"], "Partner factories", "Nhà máy đối tác"),
-        (COMPANY["years"], "Years of sourcing experience", "Năm kinh nghiệm tìm nguồn hàng"),
-        ("5", "Product categories", "Nhóm sản phẩm"),
-        ("1", "Single point of contact", "Đầu mối liên hệ duy nhất"),
+        (COMPANY["years"], "Years of experience", "Năm kinh nghiệm"),
+        ("5", "Categories", "Nhóm hàng"),
+        ("1", "Contact", "Đầu mối liên hệ"),
     ]
     stat_html = "\n".join(
         f'''              <div class="experience-counter">
@@ -568,43 +566,6 @@ def home() -> str:
   <div class="content-cards content-cards--capabilities">
 {chr(10).join(cards)}
 </div>"""))
-
-    steps = [
-        ("Idea / Drawing", "Ý tưởng / Bản vẽ", "You share the product, spec or sample.", "Bạn gửi sản phẩm, thông số hoặc mẫu."),
-        ("Design &amp; Improve", "Thiết kế &amp; Cải tiến", "Drawings, prototypes and cost optimization.", "Bản vẽ, mẫu thử và tối ưu chi phí."),
-        ("Factory Sourcing", "Tìm nhà máy", "Audit, quotation and supplier selection.", "Đánh giá, báo giá và chọn nhà cung cấp."),
-        ("Production", "Sản xuất", "OEM/ODM production with order follow-up.", "Sản xuất OEM/ODM, theo dõi đơn hàng."),
-        ("Quality Control", "Kiểm soát chất lượng", "In-production and pre-shipment inspection.", "Kiểm tra trong sản xuất và trước khi xuất hàng."),
-        ("Logistics", "Logistics", "Consolidation, export and delivery to your door.", "Gom hàng, xuất khẩu và giao đến tận nơi."),
-    ]
-    # Template isometric icons (same family as its "inspection standards" cards).
-    # The truck only exists in green, so it is recoloured to the family's blue palette.
-    icons = ["dimensions_blue", "A_B_side_blue", "network_blue", "file_standards_2_blue", "quality_control_blue", "green_truck_emissions"]
-    green_to_blue = {"#02B900": "#0071E3", "#90E88B": "#9EC9F4", "#D9F9D7": "#E6F1FC"}
-    (WEB / "assets/img/icons").mkdir(parents=True, exist_ok=True)
-    cards_html = []
-    for n, ((t, tv, d, dv), icon) in enumerate(zip(steps, icons), 1):
-        svg = (BRAND / "template-icons" / f"{icon}.svg").read_text()
-        for g, b in green_to_blue.items():
-            svg = svg.replace(g, b)
-        name = f"process-step-{n}.svg"
-        (WEB / "assets/img/icons" / name).write_text(svg)
-        w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
-        cards_html.append(f"""    <div class="card" role="listitem">
-      <img alt="" src="/assets/img/icons/{name}" width="{w}" height="{h}" loading="lazy" decoding="async">
-      <div class="text">
-        {T("div", f"{n}. {t}", f"{n}. {tv}", ' class="title" role="heading" aria-level="3"')}
-        {T("div", d, dv, ' class="subtitle"')}
-      </div>
-    </div>""")
-    # How we work -> template "Content Cards / left-aligned" (icon cards, 3 per row)
-    out.append(section("process", f"""            <div class="section__lead">
-{label("How we work", "Cách chúng tôi làm việc")}
-{T("h2", "From idea to your warehouses in six steps", "Từ ý tưởng đến kho hàng của bạn trong sáu bước")}
-            </div>
-  <div class="content-cards content-cards--left-aligned" role="list">
-{chr(10).join(cards_html)}
-  </div>""", "section--background-gray"))
 
     # Products -> template "Specialist industries" cards
     pcards = []
@@ -849,39 +810,8 @@ def services() -> str:
 
 
 def contact() -> str:
+    wechat = f'\n            <p class="util-text-large">WeChat: {html.escape(COMPANY["wechat"])}</p>' if COMPANY["wechat"] else ""
     office = brand_image("contact-hcmc.jpg", "dynex-contact-office", 1280, (16, 9))
-    opts = "\n".join(f'          <option value="{en}"{vi(v)}>{en}</option>' for _, en, v, _, _ in PRODUCTS) + f'\n          <option value="Other"{vi("Khác")}>Other</option>'
-
-    def field(fid: str, en: str, v: str, control: str, req: bool = False) -> str:
-        star = '<span class="support-form__required" aria-hidden="true">*</span>' if req else ""
-        return f"""    <div class="form-group">
-      <label for="rfq-{fid}">{T("span", en, v)}{star}</label>
-      {control}
-    </div>"""
-
-    form = f"""<div class="support-form">
-  <form class="support-form__form" id="rfq" name="rfq" method="POST" action="/api/rfq" enctype="multipart/form-data">
-{field("name", "Full name", "Họ và tên", '<input class="input" type="text" id="rfq-name" name="name" autocomplete="name" required>', True)}
-{field("company", "Company", "Công ty", '<input class="input" type="text" id="rfq-company" name="company" autocomplete="organization">')}
-{field("email", "Work email", "Email công việc", '<input class="input" type="email" id="rfq-email" name="email" autocomplete="email" required>', True)}
-{field("category", "Product category", "Nhóm sản phẩm", f'<select class="input h3d-input h3d-input--l" id="rfq-category" name="category">{chr(10)}{opts}{chr(10)}      </select>')}
-{field("quantity", "Estimated quantity", "Số lượng dự kiến", '<input class="input" type="text" id="rfq-quantity" name="quantity" inputmode="numeric">')}
-{field("price", "Target price (USD)", "Giá mục tiêu (USD)", '<input class="input" type="text" id="rfq-price" name="target_price" inputmode="decimal">')}
-{field("file", "Upload drawing or spec (PDF, STEP, DWG)", "Tải lên bản vẽ hoặc thông số (PDF, STEP, DWG)", '<input class="input" type="file" id="rfq-file" name="file" accept=".pdf,.step,.stp,.dwg,.dxf,.jpg,.jpeg,.png">')}
-{field("details", "Project details", "Chi tiết dự án", '<textarea class="input support-form__message" id="rfq-details" name="details" rows="4" required></textarea>', True)}
-    <div class="support-form__hp" aria-hidden="true">
-      <label><span{vi("Để trống ô này")}>Leave this field empty</span>
-        <input type="text" name="company_website" tabindex="-1" autocomplete="off">
-      </label>
-    </div>
-    <div class="h3d-button-group">
-      <button type="submit" class="h3d-button h3d-button--primary support-form__button">
-        {T("span", "Send Request", "Gửi yêu cầu", ' class="support-form__btn-label"')}
-      </button>
-    </div>
-  </form>
-</div>"""
-
     body = f"""  <div class="section--dark-grey">
     <div class="section section--extra-large">
       <div class="content">
@@ -889,9 +819,6 @@ def contact() -> str:
         {T("h1", "Have a product idea or drawing?", "Bạn có ý tưởng hoặc bản vẽ sản phẩm?", ' style="max-width: 715px; margin-top: 12px"')}
         <div class="cta-subtitle">
           {T("p", f"Send it to us. Our team will review your request and reply within {COMPANY['reply_hours']} hours.", f"Hãy gửi cho chúng tôi. Đội ngũ sẽ xem xét yêu cầu và phản hồi trong vòng {COMPANY['reply_hours']} giờ.")}
-        </div>
-        <div class="u-margin-top-2">
-          <a href="#get-a-quote" class="h3d-button h3d-button--l h3d-button--primary"{vi("Nhận báo giá")}>Get a quote</a>
         </div>
       </div>
     </div>
@@ -910,7 +837,7 @@ def contact() -> str:
             <h4 class="contact-details__title u-margin-bottom-2">
               {T("span", "Phone / WhatsApp", "Điện thoại / WhatsApp")}
             </h4>
-            <p class="util-text-large"><a href="tel:{COMPANY['phone_href']}">{COMPANY['phone']}</a></p>
+            <p class="util-text-large"><a href="tel:{COMPANY['phone_href']}">{COMPANY['phone']}</a></p>{wechat}
             <p class="util-text-large"><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></p>
             {T("p", f"Reply within {COMPANY['reply_hours']} hours (GMT+7)", f"Phản hồi trong vòng {COMPANY['reply_hours']} giờ (GMT+7)", ' class="util-text-large"')}
           </div>
@@ -933,17 +860,10 @@ def contact() -> str:
         </span>
       </div>
     </div>
-  </div>
-  <div class="section section--extra-large phone-numbers-flex-column" id="get-a-quote">
-    <div class="section__lead">
-      {T("h2", "Get a quote", "Nhận báo giá")}
-      {T("p", "Tell us what you want to make. A drawing, a sample photo or a link is enough to start.", "Cho chúng tôi biết bạn muốn sản xuất gì. Một bản vẽ, ảnh mẫu hoặc đường dẫn là đủ để bắt đầu.")}
-    </div>
-{form}
   </div>"""
     ld = [ORG, {"@context": "https://schema.org", "@type": "ContactPage", "url": SITE_URL + "/contact/", "name": "Contact DYNEX",
                 "about": {"@id": f"{SITE_URL}/#organization"}}, crumbs(("Home", "/"), ("Contact", "/contact/"))]
-    return page("/contact/", "/contact/", "Contact DYNEX – Request a Quote", "Liên hệ – DYNEX",
+    return page("/contact/", "/contact/", "Contact DYNEX – Sourcing Partner in Vietnam", "Liên hệ – DYNEX",
                 f"Send DYNEX your product idea, drawing or sample photo. Our team in Ho Chi Minh City reviews every request and replies within {COMPANY['reply_hours']} hours.",
                 body, ld)
 

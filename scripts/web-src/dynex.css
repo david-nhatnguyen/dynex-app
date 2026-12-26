@@ -1,5 +1,5 @@
 /* DYNEX additions on top of the template CSS (small, scoped fixes only).
-   Anchors (#services, #process, …) land below the fixed top bar + header (32px + 68px). */
+   Anchors (#services, #products, …) land below the fixed top bar + header (32px + 68px). */
 html {
   scroll-padding-top: 100px;
 }

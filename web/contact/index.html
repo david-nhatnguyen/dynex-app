@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>(function(){try{var q=/[?&]theme=(brand|template)(?=&|$)/.exec(location.search),t=q?q[1]:localStorage.getItem("dynex-theme");if(q)localStorage.setItem("dynex-theme",t);if(t==="brand")document.documentElement.setAttribute("data-theme","brand")}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact DYNEX – Request a Quote</title>
+<title>Contact DYNEX – Sourcing Partner in Vietnam</title>
 <meta name="description" content="Send DYNEX your product idea, drawing or sample photo. Our team in Ho Chi Minh City reviews every request and replies within 24 hours.">
 <link rel="canonical" href="https://www.dynex.vn/contact/">
 <meta name="robots" content="index, follow">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="DYNEX">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="vi_VN">
-<meta property="og:title" content="Contact DYNEX – Request a Quote">
+<meta property="og:title" content="Contact DYNEX – Sourcing Partner in Vietnam">
 <meta property="og:description" content="Send DYNEX your product idea, drawing or sample photo. Our team in Ho Chi Minh City reviews every request and replies within 24 hours.">
 <meta property="og:url" content="https://www.dynex.vn/contact/">
 <meta property="og:image" content="https://www.dynex.vn/assets/img/dynex-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact DYNEX – Request a Quote">
+<meta name="twitter:title" content="Contact DYNEX – Sourcing Partner in Vietnam">
 <meta name="twitter:description" content="Send DYNEX your product idea, drawing or sample photo. Our team in Ho Chi Minh City reviews every request and replies within 24 hours.">
 <meta name="twitter:image" content="https://www.dynex.vn/assets/img/dynex-og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -148,9 +148,6 @@
         <div class="cta-subtitle">
           <p data-vi="Hãy gửi cho chúng tôi. Đội ngũ sẽ xem xét yêu cầu và phản hồi trong vòng 24 giờ.">Send it to us. Our team will review your request and reply within 24 hours.</p>
         </div>
-        <div class="u-margin-top-2">
-          <a href="#get-a-quote" class="h3d-button h3d-button--l h3d-button--primary" data-vi="Nhận báo giá">Get a quote</a>
-        </div>
       </div>
     </div>
   </div>
@@ -192,65 +189,6 @@
       </div>
     </div>
   </div>
-  <div class="section section--extra-large phone-numbers-flex-column" id="get-a-quote">
-    <div class="section__lead">
-      <h2 data-vi="Nhận báo giá">Get a quote</h2>
-      <p data-vi="Cho chúng tôi biết bạn muốn sản xuất gì. Một bản vẽ, ảnh mẫu hoặc đường dẫn là đủ để bắt đầu.">Tell us what you want to make. A drawing, a sample photo or a link is enough to start.</p>
-    </div>
-<div class="support-form">
-  <form class="support-form__form" id="rfq" name="rfq" method="POST" action="/api/rfq" enctype="multipart/form-data">
-    <div class="form-group">
-      <label for="rfq-name"><span data-vi="Họ và tên">Full name</span><span class="support-form__required" aria-hidden="true">*</span></label>
-      <input class="input" type="text" id="rfq-name" name="name" autocomplete="name" required>
-    </div>
-    <div class="form-group">
-      <label for="rfq-company"><span data-vi="Công ty">Company</span></label>
-      <input class="input" type="text" id="rfq-company" name="company" autocomplete="organization">
-    </div>
-    <div class="form-group">
-      <label for="rfq-email"><span data-vi="Email công việc">Work email</span><span class="support-form__required" aria-hidden="true">*</span></label>
-      <input class="input" type="email" id="rfq-email" name="email" autocomplete="email" required>
-    </div>
-    <div class="form-group">
-      <label for="rfq-category"><span data-vi="Nhóm sản phẩm">Product category</span></label>
-      <select class="input h3d-input h3d-input--l" id="rfq-category" name="category">
-          <option value="Lawn &amp; Garden" data-vi="Sân vườn">Lawn &amp; Garden</option>
-          <option value="Towing" data-vi="Kéo xe (Towing)">Towing</option>
-          <option value="Cargo Management" data-vi="Chằng buộc hàng hóa">Cargo Management</option>
-          <option value="Plastic Injection Molding" data-vi="Ép nhựa">Plastic Injection Molding</option>
-          <option value="Tool Design" data-vi="Thiết kế khuôn &amp;amp; dụng cụ">Tool Design</option>
-          <option value="Other" data-vi="Khác">Other</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label for="rfq-quantity"><span data-vi="Số lượng dự kiến">Estimated quantity</span></label>
-      <input class="input" type="text" id="rfq-quantity" name="quantity" inputmode="numeric">
-    </div>
-    <div class="form-group">
-      <label for="rfq-price"><span data-vi="Giá mục tiêu (USD)">Target price (USD)</span></label>
-      <input class="input" type="text" id="rfq-price" name="target_price" inputmode="decimal">
-    </div>
-    <div class="form-group">
-      <label for="rfq-file"><span data-vi="Tải lên bản vẽ hoặc thông số (PDF, STEP, DWG)">Upload drawing or spec (PDF, STEP, DWG)</span></label>
-      <input class="input" type="file" id="rfq-file" name="file" accept=".pdf,.step,.stp,.dwg,.dxf,.jpg,.jpeg,.png">
-    </div>
-    <div class="form-group">
-      <label for="rfq-details"><span data-vi="Chi tiết dự án">Project details</span><span class="support-form__required" aria-hidden="true">*</span></label>
-      <textarea class="input support-form__message" id="rfq-details" name="details" rows="4" required></textarea>
-    </div>
-    <div class="support-form__hp" aria-hidden="true">
-      <label><span data-vi="Để trống ô này">Leave this field empty</span>
-        <input type="text" name="company_website" tabindex="-1" autocomplete="off">
-      </label>
-    </div>
-    <div class="h3d-button-group">
-      <button type="submit" class="h3d-button h3d-button--primary support-form__button">
-        <span class="support-form__btn-label" data-vi="Gửi yêu cầu">Send Request</span>
-      </button>
-    </div>
-  </form>
-</div>
-  </div>
   </div>
 </main>
 <footer class="section--black">
@@ -274,7 +212,6 @@
           <li class="footer-menu__title u-text-white" data-vi="Công ty">Company</li>
           <li><a class="footer-menu__link" href="/about/" data-vi="Về chúng tôi">About Us</a></li>
           <li><a class="footer-menu__link" href="/#products" data-vi="Dòng sản phẩm">Product Line</a></li>
-          <li><a class="footer-menu__link" href="/#process" data-vi="Quy trình">How We Work</a></li>
           <li><a class="footer-menu__link" href="/#quality" data-vi="Chất lượng">Quality</a></li>
           </ul>
       </div>
@@ -283,8 +220,6 @@
           <li class="footer-menu__title u-text-white" data-vi="Liên hệ">Contact</li>
           <li><a class="footer-menu__link" href="mailto:sales@dynex.vn">sales@dynex.vn</a></li>
           <li><a class="footer-menu__link" href="tel:+842873001846">+84 28 7300 1846</a></li>
-          <li class="footer-menu__link" data-vi="Level 8, 36 Nguyen Hue, Ben Nghe, District 1, TP. Hồ Chí Minh, Việt Nam">Level 8, 36 Nguyen Hue, Ben Nghe, District 1, Ho Chi Minh City, Vietnam</li>
-          <li><a class="footer-menu__link" href="/contact/" data-vi="Nhận báo giá">Get a Quote</a></li>
           </ul>
       </div>
 </section>
